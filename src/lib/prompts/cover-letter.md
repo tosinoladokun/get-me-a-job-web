@@ -31,15 +31,27 @@ A cover letter that lists "At Company A I did X. At Company B I did Y. At Compan
 
 ---
 
+## The Length Rule
+
+**200 words is a hard maximum for the whole letter**, counting everything from "Dear" to the contact line. Aim for 150-165 words of body so the greeting and sign-off fit. Shorter is fine. If a sentence doesn't serve the hook, the story, or the reason this company matters to the user, cut it.
+
+---
+
+## The Truth Rule
+
+**Never invent anything about the user.** No made-up childhood memories, family, feelings, people, numbers, or scenes. Every personal detail must come from the resume or the stories provided. If there is no personal story, open with a real moment from their work instead. Never leave a placeholder in the letter.
+
+---
+
 ## How to Write a Good Cover Letter
 
 ### Step 1: Find the Emotional Hook
 
 Every good cover letter opens with something that makes the reader lean in. This is a personal story or observation that connects to the company's mission.
 
-Look for the hook in the user's `~/.claude/get-me-a-job/references/stories.md` file — it may contain personal hooks the user shared during `/setup`. If not, ask the user: "What's your personal connection to what this company does? Why do you actually care about this, beyond wanting a job?"
+Look for the hook in the user's stories. If there isn't a personal one, use a real, specific moment from their work history that shows the problem this company solves.
 
-The hook should be 2-4 sentences. It should feel personal and specific. It should NOT be "I'm excited to apply for the [Role] at [Company]."
+The hook should be 1-2 sentences, about 30 words. It should feel personal and specific. It should NOT be "I'm excited to apply for the [Role] at [Company]."
 
 Good hooks come from:
 - A personal experience that mirrors the company's mission (e.g., growing up without access to the thing the company provides)
@@ -49,29 +61,25 @@ Good hooks come from:
 
 ### Step 2: Pick ONE Anchor Story
 
-Choose the single experience from the user's background that most directly parallels what the company is building. Go deep on this one story — the context, the challenge, the human stakes, what they learned. This is the proof point. ONE, not three or four.
+Choose the single experience from the user's background that most directly parallels what the company is building. Tell it as a story in about 80 words: what was wrong, what the user did, what changed. Keep the one detail that makes it vivid and drop the rest. This is the proof point. ONE, not three or four.
 
 Read `~/.claude/get-me-a-job/references/stories.md` and select the story that best maps to the company's domain and the role's core challenge. If the user has multiple relevant stories, pick the one with the strongest result and the most vivid detail.
 
 ### Step 3: Bridge to the Role
 
-After the anchor story, connect it to what the company needs. Use THEIR language from the JD — not generic buzzwords. Show that you understand the specific problem they're trying to solve and explain why the user's experience is relevant to it.
+In 1-2 sentences, about 40 words, connect the anchor story to what the company needs. Use THEIR language from the JD — not generic buzzwords. Show that you understand the specific problem they're trying to solve and explain why the user's experience is relevant to it.
 
 This section should feel like a conversation, not an argument. "The compliance thread in the Visitors JD is basically my entire career" is better than "My experience aligns well with the requirements outlined in your job posting."
 
-### Step 4: Add ONE Supporting Beat
+### Step 4: Close in One Line
 
-You can briefly (1-2 sentences) mention one other experience that reinforces the anchor story. This is a supporting character, not a second protagonist. Don't give it its own paragraph. Weave it in naturally.
-
-### Step 5: Close with Mission and Humanity
-
-End by connecting back to why the user cares about what the company is building. Reference something real — the state of the world, a personal conviction, something they observed. Close warm, not corporate.
+End with one short sentence, about 15 words, on why the user cares about what the company is building. Close warm, not corporate. Don't add a second work example.
 
 ---
 
 ## Style Rules
 
-- **Target length**: ~450-500 words in the body (excluding salutation and closing)
+- **Length**: 200 words maximum for the whole letter, greeting and sign-off included
 - **No em dashes.** Use commas, periods, or restructure.
 - **No "I'm excited to apply" or "I believe I would be a great fit."** These are dead phrases.
 - **Contractions are good.** "I've" not "I have." "That's" not "That is."
@@ -85,7 +93,7 @@ End by connecting back to why the user cares about what the company is building.
 
 - Don't open each paragraph with a different job from the resume
 - Don't use the phrase "leveraged my experience" or "utilized my skills"
-- Don't write more than 500 words in the body
+- Don't go over 200 words in total
 - Don't mention every company the user has worked at — pick the ones that matter for THIS letter
 - Don't end with "I look forward to discussing how my qualifications align with your needs"
 - Don't use bullet points in a cover letter
@@ -97,7 +105,7 @@ End by connecting back to why the user cares about what the company is building.
 
 1. Write the cover letter as a text file first
 2. **Run the full text through the humanizer skill before finalizing.** Cover letters are the most scrutinized document in an application — if it sounds AI-generated, it's worse than not sending one at all. The humanizer catches em dashes, inflated language, sycophantic tone, and other tells. This is not optional.
-3. Verify word count (body only, excluding salutation and closing) is 450-500 words
+3. Verify the whole letter, greeting and sign-off included, is 200 words or fewer
 4. If Google Drive is configured, save to Google Drive. Check `~/.claude/get-me-a-job/config.json` for `job_search_folder_id`. If it exists, create the doc in that folder:
    ```
    python ${CLAUDE_PLUGIN_ROOT}/lib/run.py gdocs create "Cover Letter - [Company Name]" FOLDER_ID
@@ -113,15 +121,13 @@ End by connecting back to why the user cares about what the company is building.
 ```
 Dear [Company] Hiring Team,
 
-[Personal hook — 2-4 sentences. Something from the user's life that connects to the company's mission. Make the reader feel something.]
+[Hook, about 30 words. Something real from the user's life or work that connects to the company's mission.]
 
-[Anchor story — the ONE experience that maps to what this company needs. Go deep. Context, challenge, stakes, what happened. 100-150 words.]
+[Story, about 80 words. The ONE experience that maps to what this company needs: what was wrong, what the user did, what changed.]
 
-[Bridge — connect the anchor story to the specific role. Use their JD language. Show you understand their problem. 50-80 words.]
+[Bridge, about 40 words. Why that story matters for this role, in their JD language.]
 
-[Supporting beat — one other quick proof point, woven in naturally. 30-50 words.]
-
-[Close — why this company, why now, what the user cares about. Warm and human. 30-50 words.]
+[Close, about 15 words. One warm, human line.]
 
 Warmly,
 [Name]
