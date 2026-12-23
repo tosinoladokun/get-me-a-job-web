@@ -30,6 +30,9 @@ type SavedDoc = {
   savedDocUrl: string;
   title: string;
   saveError?: string;
+  /** The saved letter, when the server shortened what was streamed. */
+  finalText?: string;
+  wordCount?: number;
 };
 
 type Contact = {
@@ -212,6 +215,7 @@ export function ApplyWizard({
           onEvent: (event, data) => {
             if (event === "done") {
               const d = data as SavedDoc;
+              if (d.finalText) setCoverText(d.finalText);
               if (d.savedDocUrl) setCoverSaved(d);
             }
           },
@@ -528,6 +532,12 @@ export function ApplyWizard({
           {tab === "cover" && (
             <div className="space-y-3">
               {coverSaved && <SavedBanner saved={coverSaved} kind="cover letter" />}
+              {coverSaved?.wordCount !== undefined && (
+                <p className="text-xs text-[var(--color-muted)]">
+                  {coverSaved.wordCount} words
+                  {coverSaved.wordCount > 200 && " (over the 200 word limit, trim before sending)"}
+                </p>
+              )}
               <pre className="max-h-[520px] overflow-auto rounded-lg border border-[var(--color-border)] bg-[var(--color-subtle)] p-4 text-sm whitespace-pre-wrap font-sans">
                 {coverText || (state.cover === "idle" ? "Queued — tailored resume runs first." : "…")}
               </pre>

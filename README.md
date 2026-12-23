@@ -19,7 +19,7 @@ Open to anyone with a Google account.
 `/apply` runs this pipeline:
 
 1. **Tailor resume** — copy the user's Master Resume Google Doc into a per-job subfolder, ask Claude for structured bullet rewrites, apply them via `docs.batchUpdate replaceAllText`. Original formatting preserved.
-2. **Cover letter** — 450-500 word letter grounded in the user's resume + optional STAR stories. Saved as a Doc in the same subfolder.
+2. **Cover letter** — 200 words at most: a hook, one story, and why it matters to this company, grounded in the user's resume + optional STAR stories. Saved as a Doc in the same subfolder.
 3. **Research contacts** — Claude Sonnet 4.6 with the `web_search_20250305` tool identifies real named targets (hiring manager first, then adjacent leaders) with per-target reasoning.
 4. **Look up emails** — Hunter's `/v2/email-finder` per researched name.
 5. **Draft 3 cold emails** — each personalized to its recipient, saved as Docs.

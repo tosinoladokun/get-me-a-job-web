@@ -7,6 +7,7 @@ import {
   findStoriesDoc,
   readDocPlaintext,
 } from "@/lib/google";
+import { enforceWordLimit, MAX_LETTER_WORDS } from "@/lib/letter-length";
 import { prompts } from "@/lib/prompts";
 import { streamClaudeResponse } from "@/lib/stream";
 
@@ -75,7 +76,7 @@ export async function POST(req: NextRequest) {
           "\n\nJOB DESCRIPTION:\n\n---\n",
           jd,
           "\n---\n\n",
-          "Write the cover letter now. Follow every rule in your instructions: 450-500 word body, ONE anchor story (draw from the Stories doc if provided, otherwise from the resume), no em dashes, no 'I'm excited to apply', warm sign-off. Output ONLY the letter (Dear [Company] Hiring Team, ... Warmly, [Name] etc.), no preamble, no meta commentary. Extract the applicant's name and contact info from the resume header.",
+          `Write the cover letter now. Follow every rule in your instructions: ${MAX_LETTER_WORDS} words maximum for the whole letter including greeting and sign-off, a hook, ONE anchor story (draw from the Stories doc if provided, otherwise from the resume), no em dashes, no 'I'm excited to apply', warm sign-off. Output ONLY the letter (Dear [Company] Hiring Team, ... Warmly, [Name] etc.), no preamble, no meta commentary. Extract the applicant's name and contact info from the resume header.`,
         ].join(""),
       },
     ],
@@ -83,8 +84,15 @@ export async function POST(req: NextRequest) {
     onComplete: async (fullText) => {
       const trimmed = fullText.trim();
       if (!trimmed) return {};
-      const doc = await createTextDoc(accessToken, docTitle, trimmed, subfolderId);
-      return { savedDocId: doc.id, savedDocUrl: doc.url, title: docTitle };
+      const letter = await enforceWordLimit(trimmed);
+      const shown = { finalText: letter.text, wordCount: letter.wordCount };
+      try {
+        const doc = await createTextDoc(accessToken, docTitle, letter.text, subfolderId);
+        return { ...shown, savedDocId: doc.id, savedDocUrl: doc.url, title: docTitle };
+      } catch (err) {
+        // Still send the shortened letter so the page doesn't keep the long one.
+        return { ...shown, saveError: err instanceof Error ? err.message : "save failed" };
+      }
     },
   });
 }
